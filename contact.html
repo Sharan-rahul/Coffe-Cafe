@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Coffee Cafey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <span class="coffee-badge">☕</span>
+                Coffee Cafey
+            </a>
+            <div style="display: flex; align-items: center; gap: 1.5rem;">
+                <div id="menu-bar" class="menu-bar">☰</div>
+                <nav class="navbar">
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="review.html">Review</a></li>
+                        <li><a class="active" href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="cart-icon-wrapper" onclick="goToCart()" title="View cart">
+                    <span class="cart-icon">🛒</span>
+                    <div id="cart-badge"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero hero hero-alt">
+            <div class="container hero-content">
+                <div>
+                    <span class="eyebrow">Get in touch</span>
+                    <h1>Find us or send a note</h1>
+                    <p>We’d love to hear from you. Stop by for coffee, book a table, or ask about our drink specials.</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=70" alt="Coffee shop interior">
+            </div>
+        </section>
+
+        <section class="container contact-grid contact-page-grid">
+            <div class="contact-details">
+                <span class="section-title">Contact</span>
+                <h2>Visit Coffee Cafey</h2>
+                <p>123 Bean Street<br>Java City, CA 90210</p>
+                <p>Email: hello@coffeecafey.com<br>Phone: (555) 123-4567</p>
+                <p><strong>Hours</strong><br>Mon–Fri: 7am – 7pm<br>Sat–Sun: 8am – 5pm</p>
+            </div>
+            <div class="contact-form-card">
+                <form class="contact-form">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Your name">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="you@example.com">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" placeholder="Send us a message"></textarea>
+                    <button type="submit" class="button">Send message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2026 Coffee Cafey. Brewed with love.</p>
+        </div>
+    </footer>
+
+    <script src="j.script"></script>
+</body>
+
+</html>

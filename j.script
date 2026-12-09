@@ -1,0 +1,184 @@
+const menuBar = document.getElementById('menu-bar');
+const nav = document.querySelector('.navbar');
+const API_BASE_URL = window.CAFE_API_BASE_URL
+  || (location.port === '5500' ? 'http://localhost:3001/api' : '/api');
+
+if (menuBar && nav) {
+  menuBar.addEventListener('click', () => nav.classList.toggle('active'));
+}
+
+async function apiRequest(path, options = {}) {
+  let response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      ...options,
+      headers: {
+        ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+        ...(options.token ? { Authorization: `Bearer ${options.token}` } : {}),
+        ...options.headers
+      },
+      body: options.body ? JSON.stringify(options.body) : undefined
+    });
+  } catch {
+    throw new Error('Could not reach the Coffee Cafey backend. Start it with npm start in the backend folder.');
+  }
+
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || 'The request could not be completed.');
+  return result;
+}
+
+window.CafeAPI = {
+  request: apiRequest,
+  baseUrl: API_BASE_URL
+};
+
+class ShoppingCart {
+  constructor() {
+    this.items = this.loadCart();
+    this.updateCartBadge();
+  }
+
+  loadCart() {
+    const saved = localStorage.getItem('cartItems');
+    return saved ? JSON.parse(saved) : [];
+  }
+
+  saveCart() {
+    localStorage.setItem('cartItems', JSON.stringify(this.items));
+    this.updateCartBadge();
+  }
+
+  addItem(item) {
+    const existingItem = this.items.find(current => current.id === item.id);
+    if (existingItem) existingItem.quantity += item.quantity || 1;
+    else this.items.push({ ...item, quantity: item.quantity || 1 });
+    this.saveCart();
+    this.showNotification(`${item.name} added to cart!`);
+  }
+
+  removeItem(id) {
+    this.items = this.items.filter(item => item.id !== id);
+    this.saveCart();
+  }
+
+  updateQuantity(id, quantity) {
+    const item = this.items.find(current => current.id === id);
+    if (!item) return;
+    if (quantity <= 0) this.removeItem(id);
+    else {
+      item.quantity = Math.min(100, quantity);
+      this.saveCart();
+    }
+  }
+
+  getTotal() {
+    return this.items.reduce((total, item) => total + item.price * item.quantity, 0);
+  }
+
+  getItemCount() {
+    return this.items.reduce((total, item) => total + item.quantity, 0);
+  }
+
+  updateCartBadge() {
+    const badge = document.getElementById('cart-badge');
+    const count = this.getItemCount();
+    if (badge) {
+      badge.textContent = count;
+      badge.style.display = count > 0 ? 'flex' : 'none';
+    }
+  }
+
+  showNotification(message) {
+    const notification = document.createElement('div');
+    notification.className = 'cart-notification';
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    setTimeout(() => notification.classList.add('show'), 100);
+    setTimeout(() => {
+      notification.classList.remove('show');
+      setTimeout(() => notification.remove(), 300);
+    }, 2000);
+  }
+
+  clearCart() {
+    this.items = [];
+    this.saveCart();
+  }
+}
+
+const cart = new ShoppingCart();
+window.cart = cart;
+
+function addToCart(productId, productName, productPrice) {
+  const quantityInput = document.getElementById('quantity-input');
+  const parsedQuantity = quantityInput ? Number.parseInt(quantityInput.value, 10) : 1;
+  const quantity = Number.isInteger(parsedQuantity) ? Math.min(100, Math.max(1, parsedQuantity)) : 1;
+  cart.addItem({ id: String(productId), name: productName, price: Number(productPrice), quantity });
+}
+
+function goToCart() {
+  window.location.href = 'cart.html';
+}
+
+window.addToCart = addToCart;
+window.goToCart = goToCart;
+
+function formatPrice(value) {
+  return `$${Number(value).toFixed(2)}`;
+}
+
+async function syncCartWithMenu(products) {
+  const productsBySlug = new Map(products.map(product => [product.slug, product]));
+  cart.items = cart.items.map(item => {
+    const product = productsBySlug.get(String(item.id));
+    return product ? { ...item, name: product.product_name, price: Number(product.price) } : item;
+  });
+  cart.saveCart();
+}
+
+async function loadMenuProducts() {
+  const grid = document.getElementById('menu-products');
+  if (!grid) return;
+  try {
+    const { products } = await apiRequest('/products');
+    await syncCartWithMenu(products);
+    grid.replaceChildren();
+    for (const product of products) {
+      const card = document.createElement('article');
+      card.className = 'menu-card';
+      const image = document.createElement('img');
+      image.className = 'menu-photo';
+      image.src = product.image_url;
+      image.alt = product.product_name;
+      image.loading = 'lazy';
+      const body = document.createElement('div');
+      body.className = 'menu-card-body';
+      const title = document.createElement('h3');
+      title.textContent = product.product_name;
+      const description = document.createElement('p');
+      description.textContent = product.description;
+      const price = document.createElement('span');
+      price.textContent = formatPrice(product.price);
+      const button = document.createElement('button');
+      button.className = 'button';
+      button.style.cssText = 'width: 100%; margin-top: 0.75rem; background: var(--secondary-color);';
+      button.textContent = 'Add to Cart';
+      button.addEventListener('click', () => addToCart(product.slug, product.product_name, product.price));
+      body.append(title, description, price, button);
+      card.append(image, body);
+      grid.append(card);
+    }
+  } catch (error) {
+    let message = document.getElementById('menu-load-error');
+    if (!message) {
+      message = document.createElement('p');
+      message.id = 'menu-load-error';
+      message.className = 'form-message error-message';
+      grid.before(message);
+    }
+    message.textContent = error.message;
+  }
+}
+
+window.addEventListener('load', loadMenuProducts);

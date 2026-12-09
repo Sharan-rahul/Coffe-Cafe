@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Coffee Cafey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <span class="coffee-badge">☕</span>
+                Coffee Cafey
+            </a>
+            <div style="display: flex; align-items: center; gap: 1.5rem;">
+                <div id="menu-bar" class="menu-bar">☰</div>
+                <nav class="navbar">
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a class="active" href="about.html">About</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="review.html">Review</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="cart-icon-wrapper" onclick="goToCart()" title="View cart">
+                    <span class="cart-icon">🛒</span>
+                    <div id="cart-badge"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero hero hero-alt">
+            <div class="container hero-content">
+                <div>
+                    <span class="eyebrow">Our story</span>
+                    <h1>From bean to cup, every detail matters</h1>
+                    <p>We opened Coffee Cafey as a place where every guest feels at home, every roast is honored, and every drink is a joy.</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=70" alt="Barista making coffee">
+            </div>
+        </section>
+
+        <section class="container section-grid about-grid">
+            <div>
+                <span class="section-title">About Us</span>
+                <h2>Warm spaces, small batches, big flavor.</h2>
+                <p>Every coffee we serve is made from carefully selected beans and prepared by people who love coffee. We craft each drink with attention, whether it’s a morning espresso or an afternoon latte.</p>
+                <div class="about-stats">
+                    <div>
+                        <strong>10+</strong>
+                        <span>Years brewing</span>
+                    </div>
+                    <div>
+                        <strong>30+</strong>
+                        <span>Signature drinks</span>
+                    </div>
+                    <div>
+                        <strong>5</strong>
+                        <span>Local roasters</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image-grid">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=720&q=70" alt="Cafe interior">
+                <img src="https://images.unsplash.com/photo-1528809592323-1d48af2cd0d2?auto=format&fit=crop&w=720&q=70" alt="Coffee with latte art">
+            </div>
+        </section>
+
+        <section class="container section-feature large-feature">
+            <div class="feature-card">
+                <h3>Local sourcing</h3>
+                <p>We work with nearby roasters to bring fresh, seasonal beans to every cup.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Community first</h3>
+                <p>Coffee Cafey is a friendly neighborhood spot where people gather, relax, and enjoy great coffee.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2026 Coffee Cafey. Brewed with love.</p>
+        </div>
+    </footer>
+
+    <script src="j.script"></script>
+</body>
+
+</html>

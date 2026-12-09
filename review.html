@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews | Coffee Cafey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <span class="coffee-badge">☕</span>
+                Coffee Cafey
+            </a>
+            <div style="display: flex; align-items: center; gap: 1.5rem;">
+                <div id="menu-bar" class="menu-bar">☰</div>
+                <nav class="navbar">
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a class="active" href="review.html">Review</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="cart-icon-wrapper" onclick="goToCart()" title="View cart">
+                    <span class="cart-icon">🛒</span>
+                    <div id="cart-badge"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero hero hero-alt">
+            <div class="container hero-content">
+                <div>
+                    <span class="eyebrow">Guest favorites</span>
+                    <h1>See why people keep coming back</h1>
+                    <p>From morning coffees to cozy afternoon meetups, our guests love the cozy atmosphere and crafted drinks.</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=70" alt="Coffee reviews">
+            </div>
+        </section>
+
+        <section class="container section-heading">
+            <span class="section-title">Reviews</span>
+            <h2>What our customers are saying</h2>
+        </section>
+
+        <section class="container review-grid">
+            <article class="review-card">
+                <p>“Coffee Cafey has the most relaxing atmosphere in town. Their cold brew is my go-to every morning.”</p>
+                <strong>— Maya</strong>
+            </article>
+            <article class="review-card">
+                <p>“The baristas are friendly and the drinks are always consistent. I love the caramel macchiato here.”</p>
+                <strong>— Jon</strong>
+            </article>
+            <article class="review-card">
+                <p>“Great coffee and great service. I come here for the Flat White and stay for the cozy space.”</p>
+                <strong>— Ava</strong>
+            </article>
+            <article class="review-card">
+                <p>“The seasonal specials are amazing. The pastry selection pairs so well with the espresso drinks.”</p>
+                <strong>— Leo</strong>
+            </article>
+            <article class="review-card">
+                <p>“This is my favorite spot to work. The wifi is strong, the coffee is excellent, and the staff is welcoming.”</p>
+                <strong>— Priya</strong>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2026 Coffee Cafey. Brewed with care.</p>
+        </div>
+    </footer>
+
+    <script src="j.script"></script>
+</body>
+
+</html>

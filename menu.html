@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Coffee Cafey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <span class="coffee-badge">☕</span>
+                Coffee Cafey
+            </a>
+            <div style="display: flex; align-items: center; gap: 1.5rem;">
+                <div id="menu-bar" class="menu-bar">☰</div>
+                <nav class="navbar">
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a class="active" href="menu.html">Menu</a></li>
+                        <li><a href="review.html">Review</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="cart-icon-wrapper" onclick="goToCart()" title="View cart">
+                    <span class="cart-icon">🛒</span>
+                    <div id="cart-badge"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero hero hero-alt">
+            <div class="container hero-content">
+                <div>
+                    <span class="eyebrow">Our handcrafted menu</span>
+                    <h1>Every cup made with care</h1>
+                    <p>Explore our signature coffee drinks, seasonal favorites, and sweet pastries that pair perfectly with your brew.</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1510626176961-4b36f9e23ced?auto=format&fit=crop&w=900&q=70" alt="Coffee menu hero">
+            </div>
+        </section>
+
+        <section class="container section-heading">
+            <span class="section-title">Menu</span>
+            <h2>Choose your next favorite drink</h2>
+        </section>
+
+        <section class="container menu-grid" id="menu-products">
+            <p class="muted-copy">Loading menu…</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2026 Coffee Cafey. Brewed with love.</p>
+        </div>
+    </footer>
+
+    <script src="j.script"></script>
+</body>
+
+</html>

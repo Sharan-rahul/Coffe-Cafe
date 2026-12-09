@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Coffee Cafey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo"><span class="coffee-badge">☕</span>Coffee Cafey Admin</a>
+            <nav class="navbar active">
+                <ul class="nav-menu"><li><a href="index.html">View website</a></li><li><a href="menu.html">Menu</a></li></ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="page-hero hero hero-alt">
+            <div class="container">
+                <span class="eyebrow">Coffee Cafey</span>
+                <h1>Admin dashboard</h1>
+                <p>Manage orders, customers, products, and local database backups.</p>
+            </div>
+        </section>
+
+        <section class="container admin-section" id="admin-login">
+            <h2>Admin sign in</h2>
+            <form id="login-form" class="admin-form">
+                <label>Username<input name="username" autocomplete="username" required maxlength="80"></label>
+                <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+                <div class="admin-actions wide-field">
+                    <button class="admin-button" type="submit" id="login-button">Sign in</button>
+                    <p id="login-message" class="form-message" role="status" aria-live="polite"></p>
+                </div>
+            </form>
+        </section>
+
+        <div id="admin-dashboard" hidden>
+            <section class="container admin-section">
+                <div class="admin-actions">
+                    <h2 style="margin: 0 auto 0 0;">Overview</h2>
+                    <button type="button" class="admin-button admin-button-danger" id="logout-button">Sign out</button>
+                </div>
+                <div class="admin-stats" id="dashboard-stats"></div>
+                <h3>Popular products</h3>
+                <div id="popular-products" class="admin-details"></div>
+            </section>
+
+            <section class="container admin-section">
+                <h2>Order management</h2>
+                <div class="admin-toolbar">
+                    <input class="admin-filter" id="order-search" placeholder="Search order number or customer">
+                    <select class="admin-filter" id="order-status-filter">
+                        <option value="">All statuses</option>
+                        <option>Pending</option><option>Confirmed</option><option>Preparing</option>
+                        <option>Ready</option><option>Completed</option><option>Cancelled</option>
+                    </select>
+                    <label>From <input class="admin-filter" type="date" id="order-from"></label>
+                    <label>To <input class="admin-filter" type="date" id="order-to"></label>
+                    <button class="admin-button" type="button" id="search-orders">Search</button>
+                </div>
+                <div class="admin-table-wrap"><table class="admin-table"><thead><tr>
+                    <th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th>
+                </tr></thead><tbody id="orders-table"></tbody></table></div>
+                <div id="order-details" class="admin-details" hidden></div>
+            </section>
+
+            <section class="container admin-section">
+                <h2>Customer management</h2>
+                <div class="admin-toolbar">
+                    <input class="admin-filter" id="customer-search" placeholder="Search name, phone, or email">
+                    <button class="admin-button" type="button" id="search-customers">Search</button>
+                </div>
+                <div class="admin-table-wrap"><table class="admin-table"><thead><tr>
+                    <th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th>Orders</th><th>Actions</th>
+                </tr></thead><tbody id="customers-table"></tbody></table></div>
+                <div id="customer-history" class="admin-details" hidden></div>
+            </section>
+
+            <section class="container admin-section">
+                <h2>Menu management</h2>
+                <form id="product-form" class="admin-form">
+                    <input type="hidden" name="id">
+                    <label>Product slug<input name="slug" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" maxlength="80"></label>
+                    <label>Product name<input name="product_name" required maxlength="120"></label>
+                    <label>Category<input name="category" required maxlength="80"></label>
+                    <label>Price<input name="price" type="number" min="0" max="100000" step="0.01" required></label>
+                    <label class="wide-field">Image URL<input name="image_url" type="url" maxlength="2000"></label>
+                    <label class="wide-field">Description<textarea name="description" rows="3" maxlength="1000"></textarea></label>
+                    <label><span>Availability</span><select name="available"><option value="true">Available</option><option value="false">Unavailable</option></select></label>
+                    <div class="admin-actions wide-field">
+                        <button class="admin-button" type="submit" id="save-product-button">Add product</button>
+                        <button class="admin-button" type="button" id="cancel-product-edit" hidden>Cancel edit</button>
+                        <p id="product-message" class="form-message" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
+                <div class="admin-table-wrap"><table class="admin-table"><thead><tr>
+                    <th>Product</th><th>Category</th><th>Price</th><th>Availability</th><th>Actions</th>
+                </tr></thead><tbody id="products-table"></tbody></table></div>
+            </section>
+
+            <section class="container admin-section">
+                <h2>Database backups</h2>
+                <p class="muted-copy">Backups are stored locally in backend/backups.</p>
+                <button class="admin-button" type="button" id="create-backup">Create backup</button>
+                <p id="backup-message" class="form-message" role="status" aria-live="polite"></p>
+                <ul id="backup-list"></ul>
+            </section>
+        </div>
+    </main>
+    <footer><div class="container footer-content"><p>© 2026 Coffee Cafey. Local admin tools.</p></div></footer>
+    <script src="j.script"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Cafey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <span class="coffee-badge">☕</span>
+                Coffee Cafey
+            </a>
+            <div style="display: flex; align-items: center; gap: 1.5rem;">
+                <div id="menu-bar" class="menu-bar">☰</div>
+                <nav class="navbar">
+                    <ul class="nav-menu">
+                        <li><a class="active" href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="review.html">Review</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="cart-icon-wrapper" onclick="goToCart()" title="View cart">
+                    <span class="cart-icon">🛒</span>
+                    <div id="cart-badge"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container hero-content">
+                <div>
+                    <p class="eyebrow">Freshly brewed daily</p>
+                    <h1>Welcome to Coffee Cafey</h1>
+                    <p>Discover handcrafted espresso drinks, cozy vibes, and sweet pastries made just for you.</p>
+                    <a href="menu.html" class="button">See the menu</a>
+                </div>
+                <div class="hero-card">
+                    <div class="hero-card-inner">
+                        <p class="hero-label">Best Seller</p>
+                        <h2>Cafe Latte</h2>
+                        <span class="price">$4.50</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container section-grid">
+                <div class="about-text">
+                    <span class="section-title">About Us</span>
+                    <h2>Cozy coffee, friendly faces, perfect mornings.</h2>
+                    <p>At Coffee Cafey, we source beans from local roasters and serve each cup with care. Our space is designed to be warm, welcoming, and full of flavor.</p>
+                    <div class="about-stats">
+                        <div>
+                            <strong>15+</strong>
+                            <span>Years brewing</span>
+                        </div>
+                        <div>
+                            <strong>25+</strong>
+                            <span>Specialty drinks</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=70" alt="Coffee shop interior" class="about-photo">
+                </div>
+            </div>
+        </section>
+
+        <section id="menu" class="menu">
+            <div class="container section-heading">
+                <span class="section-title">Our Menu</span>
+                <h2>Favorite drinks to sip and share</h2>
+            </div>
+            <div class="container card-grid">
+                <article class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=720&q=70" alt="Latte art" class="menu-photo">
+                    <h3>Espresso</h3>
+                    <p>Rich, concentrated coffee with a silky crema.</p>
+                    <span>$3.00</span>
+                </article>
+                <article class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=720&q=70" alt="Cappuccino cup" class="menu-photo">
+                    <h3>Cappuccino</h3>
+                    <p>Steamed milk, velvety foam, and perfectly pulled espresso.</p>
+                    <span>$4.20</span>
+                </article>
+                <article class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1517685352821-92cf88aee5a5?auto=format&fit=crop&w=720&q=70" alt="Iced americano" class="menu-photo">
+                    <h3>Iced Americano</h3>
+                    <p>Bold espresso cooled over ice for a refreshing finish.</p>
+                    <span>$3.80</span>
+                </article>
+                <article class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=720&q=70" alt="Mocha coffee" class="menu-photo">
+                    <h3>Mocha</h3>
+                    <p>Chocolatey espresso with steamed milk and whipped cream.</p>
+                    <span>$4.50</span>
+                </article>
+                <article class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=720&q=70" alt="Flat white coffee" class="menu-photo">
+                    <h3>Flat White</h3>
+                    <p>Espresso with velvety steamed milk and a smooth finish.</p>
+                    <span>$4.30</span>
+                </article>
+                <article class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1521302080382-11a6a7cfeca3?auto=format&fit=crop&w=720&q=70" alt="Cold brew coffee" class="menu-photo">
+                    <h3>Cold Brew</h3>
+                    <p>Slow-steeped coffee served cold for a clean, bold taste.</p>
+                    <span>$4.00</span>
+                </article>
+                <article class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=720&q=70" alt="Caramel macchiato" class="menu-photo">
+                    <h3>BURGER COMBO</h3>
+                    <p>Delicious burger with fries and a side salad.</p>
+                    <span>$12.99</span>
+                </article>
+                <article class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=720&q=70" alt="Matcha latte" class="menu-photo">
+                    <h3>Matcha Latte</h3>
+                    <p>Bright matcha green tea blended with creamy steamed milk.</p>
+                    <span>$4.60</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="gallery">
+            <div class="container section-heading">
+                <span class="section-title">Coffee Gallery</span>
+                <h2>Some of our favorite brews</h2>
+            </div>
+            <div class="container gallery-grid">
+                <article class="gallery-card">
+                    <img src="https://images.unsplash.com/photo-1484981138541-3d074aa97716?auto=format&fit=crop&w=720&q=70" alt="Cup of coffee with latte art">
+                    <h3>Latte Ritual</h3>
+                </article>
+                <article class="gallery-card">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=720&q=70" alt="Espresso shot on wood table">
+                    <h3>Espresso Shot</h3>
+                </article>
+                <article class="gallery-card">
+                    <img src="https://images.unsplash.com/photo-1517685352821-92cf88aee5a5?auto=format&fit=crop&w=720&q=70" alt="Iced coffee with lemon slice">
+                    <h3>Chilled Brew</h3>
+                </article>
+            </div>
+        </section>
+
+        <section id="review" class="review">
+            <div class="container section-heading">
+                <span class="section-title">Reviews</span>
+                <h2>What our guests are saying</h2>
+            </div>
+            <div class="container review-grid">
+                <article class="review-card">
+                    <p>“The latte was smooth and the atmosphere was so relaxing. I keep coming back!”</p>
+                    <strong>— Maya</strong>
+                </article>
+                <article class="review-card">
+                    <p>“Amazing pastries and the staff are always friendly. Great place to work or meet friends.”</p>
+                    <strong>— Jon</strong>
+                </article>
+                <article class="review-card">
+                    <p>“Love the cold brew here — crisp, balanced, and exactly what I need on busy mornings.”</p>
+                    <strong>— Ava</strong>
+                </article>
+                <article class="review-card">
+                    <p>“The decor is cozy and the service is quick. Their caramel macchiato is a must-try.”</p>
+                    <strong>— Leo</strong>
+                </article>
+                <article class="review-card">
+                    <p>“A perfect spot to relax or get work done. The baristas really know their craft.”</p>
+                    <strong>— Priya</strong>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="container section-heading">
+                <span class="section-title">Contact</span>
+                <h2>Visit us or send a message</h2>
+            </div>
+            <div class="container contact-grid">
+                <div>
+                    <p>123 Bean Street<br>Java City, CA 90210</p>
+                    <p>Email: hello@coffeecafey.com<br>Phone: (555) 123-4567</p>
+                </div>
+                <a href="mailto:hello@coffeecafey.com" class="button button-secondary">Email Us</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2026 Coffee Cafey. Brewed with love.</p>
+        </div>
+    </footer>
+
+    <script src="j.script"></script>
+</body>
+
+</html>

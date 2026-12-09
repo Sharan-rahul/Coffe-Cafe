@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Coffee Cafey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo"><span class="coffee-badge">☕</span>Coffee Cafey</a>
+            <div style="display: flex; align-items: center; gap: 1.5rem;">
+                <div id="menu-bar" class="menu-bar">☰</div>
+                <nav class="navbar">
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="review.html">Review</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="cart-icon-wrapper" onclick="goToCart()" title="View cart">
+                    <span class="cart-icon">🛒</span>
+                    <div id="cart-badge"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero hero hero-alt">
+            <div class="container hero-content">
+                <div>
+                    <span class="eyebrow">Your order</span>
+                    <h1>Shopping Cart</h1>
+                    <p>Review your items and proceed to checkout</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=900&q=70" alt="Shopping cart">
+            </div>
+        </section>
+
+        <section class="cart-container">
+            <div class="container">
+                <div id="cart-content"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2026 Coffee Cafey. Brewed with care.</p>
+        </div>
+    </footer>
+
+    <script src="j.script"></script>
+    <script>
+        let taxRate = 0.08;
+        let submittingOrder = false;
+        let confirmation = null;
+
+        const currency = amount => `$${Number(amount).toFixed(2)}`;
+
+        function initializeCartPage() {
+            const cartContent = document.getElementById('cart-content');
+            cartContent.replaceChildren();
+
+            if (confirmation) {
+                const panel = document.createElement('div');
+                panel.className = 'cart-empty order-confirmation';
+                const heading = document.createElement('h2');
+                heading.textContent = 'Your order is confirmed!';
+                const number = document.createElement('p');
+                number.textContent = `Order number: ${confirmation.order_number}`;
+                const total = document.createElement('p');
+                total.textContent = `Total charged at checkout: ${currency(confirmation.total)}`;
+                const link = document.createElement('a');
+                link.href = 'menu.html';
+                link.className = 'button';
+                link.textContent = 'Continue shopping';
+                panel.append(heading, number, total, link);
+                cartContent.append(panel);
+                return;
+            }
+
+            if (cart.items.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'cart-empty';
+                empty.innerHTML = '<h2>Your cart is empty</h2><p>Add some delicious coffee drinks to get started!</p><div class="cart-actions"><a href="menu.html" class="button">Continue shopping</a></div>';
+                cartContent.append(empty);
+                return;
+            }
+
+            const subtotal = cart.items.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
+            const tax = Math.round(subtotal * taxRate * 100) / 100;
+            const total = subtotal + tax;
+            const grid = document.createElement('div');
+            grid.className = 'cart-grid';
+            const itemList = document.createElement('div');
+            itemList.className = 'cart-items';
+
+            for (const item of cart.items) {
+                const row = document.createElement('div');
+                row.className = 'cart-item';
+                const icon = document.createElement('div');
+                icon.style.fontSize = '2rem';
+                icon.textContent = '☕';
+                const details = document.createElement('div');
+                details.className = 'cart-item-details';
+                const name = document.createElement('h3');
+                name.textContent = item.name;
+                const price = document.createElement('p');
+                price.textContent = currency(item.price);
+                details.append(name, price);
+                const quantity = document.createElement('div');
+                quantity.className = 'cart-item-quantity';
+                const decrease = document.createElement('button');
+                decrease.type = 'button';
+                decrease.textContent = '−';
+                decrease.setAttribute('aria-label', `Decrease ${item.name} quantity`);
+                decrease.addEventListener('click', () => {
+                    cart.updateQuantity(item.id, item.quantity - 1);
+                    initializeCartPage();
+                });
+                const count = document.createElement('input');
+                count.type = 'number';
+                count.value = item.quantity;
+                count.readOnly = true;
+                count.setAttribute('aria-label', `${item.name} quantity`);
+                const increase = document.createElement('button');
+                increase.type = 'button';
+                increase.textContent = '+';
+                increase.setAttribute('aria-label', `Increase ${item.name} quantity`);
+                increase.addEventListener('click', () => {
+                    cart.updateQuantity(item.id, item.quantity + 1);
+                    initializeCartPage();
+                });
+                quantity.append(decrease, count, increase);
+                const remove = document.createElement('button');
+                remove.type = 'button';
+                remove.className = 'cart-item-remove';
+                remove.textContent = 'Remove';
+                remove.addEventListener('click', () => {
+                    cart.removeItem(item.id);
+                    initializeCartPage();
+                });
+                row.append(icon, details, quantity, remove);
+                itemList.append(row);
+            }
+
+            const summary = document.createElement('div');
+            summary.className = 'cart-summary';
+            summary.innerHTML = `
+                <div class="summary-row"><span>Subtotal:</span><span>${currency(subtotal)}</span></div>
+                <div class="summary-row"><span>Tax (${(taxRate * 100).toFixed(0)}%):</span><span>${currency(tax)}</span></div>
+                <div class="summary-row"><strong>Total:</strong><strong>${currency(total)}</strong></div>
+                <div class="cart-actions checkout-actions"><button type="button" class="button" id="checkout-button">Proceed to Checkout</button></div>
+                <div class="cart-actions"><a href="menu.html" class="button btn-continue">Continue shopping</a></div>
+                <button type="button" class="clear-cart-button" id="clear-cart-button">Clear cart</button>
+                <div id="checkout-form-container"></div>
+            `;
+            grid.append(itemList, summary);
+            cartContent.append(grid);
+            document.getElementById('clear-cart-button').addEventListener('click', () => {
+                cart.clearCart();
+                initializeCartPage();
+            });
+            document.getElementById('checkout-button').addEventListener('click', showCheckoutForm);
+        }
+
+        function showCheckoutForm() {
+            if (cart.items.length === 0) return;
+            const container = document.getElementById('checkout-form-container');
+            if (container.querySelector('form')) {
+                container.querySelector('form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            container.innerHTML = `
+                <form id="checkout-form" class="checkout-form">
+                    <h2>Customer details</h2>
+                    <label>Full name<input name="full_name" autocomplete="name" maxlength="120" required></label>
+                    <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+                    <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="40" required></label>
+                    <label>Address<input name="address" autocomplete="street-address" maxlength="500" required></label>
+                    <label>Special instructions<textarea name="special_instructions" maxlength="1000" rows="3"></textarea></label>
+                    <label>Payment method<select name="payment_method" required><option value="cash">Cash</option></select></label>
+                    <p class="muted-copy">Payment is collected in person. Card details are never requested or stored.</p>
+                    <p id="checkout-feedback" class="form-message" role="status" aria-live="polite"></p>
+                    <button class="button" type="submit" id="submit-order-button">Place order</button>
+                </form>
+            `;
+            const form = document.getElementById('checkout-form');
+            form.addEventListener('submit', submitOrder);
+            form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        async function submitOrder(event) {
+            event.preventDefault();
+            if (submittingOrder || !event.currentTarget.reportValidity()) return;
+            submittingOrder = true;
+            const form = event.currentTarget;
+            const button = document.getElementById('submit-order-button');
+            const feedback = document.getElementById('checkout-feedback');
+            button.disabled = true;
+            button.textContent = 'Placing order…';
+            feedback.textContent = 'Saving your order securely…';
+            feedback.className = 'form-message';
+            const values = new FormData(form);
+
+            try {
+                const { order } = await CafeAPI.request('/orders', {
+                    method: 'POST',
+                    body: {
+                        customer: {
+                            full_name: values.get('full_name'),
+                            email: values.get('email'),
+                            phone: values.get('phone'),
+                            address: values.get('address')
+                        },
+                        items: cart.items.map(item => ({ product_id: item.id, quantity: item.quantity })),
+                        payment_method: values.get('payment_method'),
+                        special_instructions: values.get('special_instructions')
+                    }
+                });
+                confirmation = order;
+                cart.clearCart();
+                initializeCartPage();
+            } catch (error) {
+                feedback.textContent = error.message;
+                feedback.className = 'form-message error-message';
+                button.disabled = false;
+                button.textContent = 'Place order';
+            } finally {
+                submittingOrder = false;
+            }
+        }
+
+        window.addEventListener('load', async () => {
+            try {
+                const health = await CafeAPI.request('/health');
+                taxRate = health.tax_rate;
+                const { products } = await CafeAPI.request('/products');
+                await syncCartWithMenu(products);
+            } catch (error) {
+                const status = document.createElement('p');
+                status.className = 'form-message error-message';
+                status.textContent = error.message;
+                document.getElementById('cart-content').before(status);
+            }
+            initializeCartPage();
+        });
+    </script>
+</body>
+
+</html>

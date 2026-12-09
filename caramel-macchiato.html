@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BURGER COMBO | Coffee Cafey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo"><span class="coffee-badge">☕</span>Coffee Cafey</a>
+            <div style="display: flex; align-items: center; gap: 1.5rem;">
+                <div id="menu-bar" class="menu-bar">☰</div>
+                <nav class="navbar">
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a class="active" href="menu.html">Menu</a></li>
+                        <li><a href="review.html">Review</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="cart-icon-wrapper" onclick="goToCart()" title="View cart">
+                    <span class="cart-icon">🛒</span>
+                    <div id="cart-badge"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero hero hero-alt">
+            <div class="container hero-content">
+                <div>
+                    <span class="eyebrow">Menu detail</span>
+                    <h1>BURGER COMBO</h1>
+                    <p>A delicious burger with fries and a side salad.</p>
+                    <a href="menu.html" class="button button-secondary">Back to menu</a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=900&q=80" alt="BURGER COMBO">
+            </div>
+        </section>
+
+        <section class="container section-grid">
+            <div>
+                <h2>What makes it special</h2>
+                <p>Layered espresso and steamed milk create a sweet caramel-forward drink with perfect balance.</p>
+                <ul>
+                    <li>Espresso shot</li>
+                    <li>Steamed milk and vanilla syrup</li>
+                    <li>Caramel drizzle finish</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h3>Price</h3>
+                <p class="price">$4.95</p>
+                <div class="quantity-selector">
+                    <label for="quantity-input">Quantity:</label>
+                    <input type="number" id="quantity-input" class="quantity-input" min="1" value="1">
+                </div>
+                <button onclick="addToCart('caramel-macchiato', 'Caramel Macchiato', 4.95)" class="button" style="width: 100%; margin-top: 1rem;">Add to Cart</button>
+                <a href="contact.html" class="button" style="width: 100%; margin-top: 0.5rem; text-align: center; display: flex; justify-content: center;">Order for delivery</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2026 Coffee Cafey. Brewed with care.</p>
+        </div>
+    </footer>
+    <script src="j.script"></script>
+</body>
+
+</html>
